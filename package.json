@@ -11,7 +11,10 @@
   "dependencies": {
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "@tanstack/react-query": "^5.60.0",
+    "@tanstack/react-query-devtools": "^5.60.0",
+    "react-icons": "^5.4.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
