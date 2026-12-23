@@ -4,7 +4,8 @@ class ApiError extends Error {
   constructor(
     public status: number,
     public data: unknown,
-    message: string
+    message: string,
+    public errors?: Record<string, string[]>
   ) {
     super(message);
     this.name = "ApiError";
@@ -16,7 +17,8 @@ async function handleResponse<T>(response: Response): Promise<T> {
   
   if (!response.ok) {
     const message = (data as { message?: string }).message || "Request failed";
-    throw new ApiError(response.status, data, message);
+    const errors = (data as { errors?: Record<string, string[]> }).errors;
+    throw new ApiError(response.status, data, message, errors);
   }
   
   return data as T;
