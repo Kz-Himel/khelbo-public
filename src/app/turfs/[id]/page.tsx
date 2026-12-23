@@ -1,13 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { apiGet } from "@/lib/api";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/Card";
+import { apiGet, apiPost, ApiError } from "@/lib/api";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/Card";
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
-import { Spinner } from "@/components/Spinner";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { useAuth } from "@/lib/auth";
@@ -42,35 +41,39 @@ export default function TurfDetailPage() {
   const [note, setNote] = useState("");
 
   useEffect(() => {
-    const fetchTurf = async () => {
+    let mounted = true;
+    const loadTurf = async () => {
       setLoading(true);
       setError(null);
       try {
         const data = await apiGet<Turf>(`/api/turfs/${turfId}`);
-        setTurf(data);
-      } catch (err) {
-        setError("Failed to load turf details");
+        if (mounted) setTurf(data);
+      } catch {
+        if (mounted) setError("Failed to load turf details");
       } finally {
-        setLoading(false);
+        if (mounted) setLoading(false);
       }
     };
-    fetchTurf();
+    loadTurf();
+    return () => { mounted = false; };
   }, [turfId]);
 
   useEffect(() => {
-    if (!selectedDate) return;
-    const fetchSlots = async () => {
+    let mounted = true;
+    const loadSlots = async () => {
+      if (!selectedDate) return;
       setSlotsLoading(true);
       try {
         const data = await apiGet<{ slots: { hour: number; available: boolean }[] }>(`/api/turfs/${turfId}/slots?date=${selectedDate}`);
-        setSlots(data.slots);
-      } catch (err) {
-        setSlots([]);
+        if (mounted) setSlots(data.slots);
+      } catch {
+        if (mounted) setSlots([]);
       } finally {
-        setSlotsLoading(false);
+        if (mounted) setSlotsLoading(false);
       }
     };
-    fetchSlots();
+    loadSlots();
+    return () => { mounted = false; };
   }, [turfId, selectedDate]);
 
   const handleBookSlot = (hour: number) => {
@@ -89,24 +92,30 @@ export default function TurfDetailPage() {
     setBookingLoading(true);
     setBookingError(null);
     try {
-      await apiGet("/api/bookings", {
-        method: "POST",
-        body: JSON.stringify({
-          turfId,
-          date: selectedDate,
-          startHour: selectedHour,
-          contactPhone: contactPhone || undefined,
-          note: note || undefined,
-        }),
+      const booking = await apiPost<{ booking: Booking }>("/api/bookings", {
+        turfId,
+        date: selectedDate,
+        startHour: selectedHour,
+        contactPhone: contactPhone || undefined,
+        note: note || undefined,
       });
       setShowBookingModal(false);
       setSelectedHour(null);
       setContactPhone("");
       setNote("");
-      router.push("/dashboard/player/bookings");
+      router.push(`/booking/success?booking_id=${booking.booking.id}`);
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Booking failed";
-      setBookingError(message);
+      if (err instanceof ApiError) {
+        if (err.status === 409) {
+          setBookingError("This slot was just booked by someone else. Please select another slot.");
+          // Reload slots by updating selectedDate to trigger the effect
+          setSelectedDate(prev => prev);
+        } else {
+          setBookingError(err.message);
+        }
+      } else {
+        setBookingError("Booking failed. Please try again.");
+      }
     } finally {
       setBookingLoading(false);
     }
