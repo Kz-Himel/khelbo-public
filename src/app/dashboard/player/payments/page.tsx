@@ -1,6 +1,5 @@
-"use client";
+﻿"use client";
 
-import { useState } from "react";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/Card";
 import { EmptyState } from "@/components/EmptyState";
@@ -8,6 +7,19 @@ import { Spinner } from "@/components/Spinner";
 import { ErrorState } from "@/components/ErrorState";
 import { apiGet } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
+
+interface PaymentRow {
+  id: string;
+  bookingId: string | null;
+  amount: number;
+  status: "PENDING" | "SUCCEEDED" | "FAILED" | "REFUNDED";
+  createdAt: string;
+  booking?: {
+    date: string;
+    startHour: number;
+    turf?: { name: string };
+  } | null;
+}
 
 const formatDate = (dateStr: string) => {
   return new Date(dateStr).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -21,11 +33,10 @@ const statusColors: Record<string, string> = {
 };
 
 export default function PlayerPaymentsPage() {
-  const { data: payments, isLoading, error, refetch } = useQuery<any[]>({
+  const { data: payments, isLoading, error, refetch } = useQuery<PaymentRow[]>({
     queryKey: ["payments"],
     queryFn: async () => {
-      const data = await apiGet<any[]>("/api/payments/my-payments");
-      return data;
+      return apiGet<PaymentRow[]>("/api/payments/my-payments");
     },
     staleTime: 30000,
   });
@@ -70,8 +81,8 @@ export default function PlayerPaymentsPage() {
               />
             ) : (
               <div className="space-y-4">
-                {payments.map((payment: any) => (
-                  <div key={payment.id} className="p-4 bg-surface rounded-xl flex items-center justify-between">
+                {payments.map((payment) => (
+                  <div key={payment.id} className="p-4 bg-surface rounded-xl flex items-center justify-between gap-4">
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-chalk">
                         {payment.booking?.turf?.name || "Booking Payment"}
@@ -84,7 +95,7 @@ export default function PlayerPaymentsPage() {
                       )}
                     </div>
                     <div className="flex flex-col items-end gap-1">
-                      <span className="font-heading font-bold text-xl text-lime">৳{payment.amount}</span>
+                      <span className="font-heading font-bold text-xl text-lime">BDT {payment.amount}</span>
                       <span className={`px-2 py-1 rounded-full text-sm font-medium ${statusColors[payment.status] || "bg-raised"}`}>
                         {payment.status}
                       </span>

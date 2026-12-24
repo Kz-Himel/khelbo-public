@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -197,7 +197,7 @@ export default function TurfDetailPage() {
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="px-3 py-1 bg-lime/20 text-lime rounded-full text-sm font-medium">
-                    {turf.sportType === "FOOTBALL" ? "⚽ Football" : turf.sportType === "BADMINTON" ? "🏸 Badminton" : "🏏 Cricket"}
+                    {turf.sportType === "FOOTBALL" ? " Football" : turf.sportType === "BADMINTON" ? " Badminton" : " Cricket"}
                   </span>
                   {!turf.isActive && (
                     <span className="px-3 py-1 bg-coral/20 text-coral rounded-full text-sm font-medium">
@@ -215,7 +215,7 @@ export default function TurfDetailPage() {
                 </p>
               </div>
               <div className="text-right">
-                <span className="font-heading font-bold text-3xl text-lime">৳{turf.pricePerHour}</span>
+                <span className="font-heading font-bold text-3xl text-lime">BDT {turf.pricePerHour}</span>
                 <span className="text-muted block text-sm">/ hour</span>
               </div>
             </div>
@@ -300,7 +300,7 @@ export default function TurfDetailPage() {
                 <div className="p-4 bg-lime/10 border border-lime/30 rounded-xl">
                   <p className="text-sm text-muted">Selected Slot</p>
                   <p className="font-heading font-semibold text-xl text-chalk">{timeSlotFormat(selectedHour)}</p>
-                  <p className="text-sm text-muted">৳{turf.pricePerHour}</p>
+                  <p className="text-sm text-muted">BDT {turf.pricePerHour}</p>
                 </div>
               )}
               {user ? (
@@ -329,7 +329,7 @@ export default function TurfDetailPage() {
                     </div>
                   )}
                   <Button type="submit" className="w-full" size="lg" loading={bookingLoading}>
-                    Book for ৳{turf.pricePerHour}
+                    Book for BDT {turf.pricePerHour}
                   </Button>
                 </form>
               ) : (
@@ -352,7 +352,7 @@ export default function TurfDetailPage() {
             <p className="text-muted mb-6">
               Book <strong className="text-chalk">{timeSlotFormat(selectedHour!)}</strong> on{" "}
               <strong className="text-chalk">{new Date(selectedDate).toLocaleDateString()}</strong> for{" "}
-              <strong className="text-lime">৳{turf.pricePerHour}</strong>?
+              <strong className="text-lime">BDT {turf.pricePerHour}</strong>?
             </p>
             <form onSubmit={handleBookingSubmit} className="space-y-4">
               <Input

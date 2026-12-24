@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -12,9 +12,9 @@ import { EmptyState } from "@/components/EmptyState";
 import type { Turf, PaginatedResponse } from "@/types/api";
 
 const sportOptions = [
-  { value: "FOOTBALL", label: "Football", icon: "⚽" },
-  { value: "BADMINTON", label: "Badminton", icon: "🏸" },
-  { value: "CRICKET", label: "Cricket", icon: "🏏" },
+  { value: "FOOTBALL", label: "Football", icon: "" },
+  { value: "BADMINTON", label: "Badminton", icon: "" },
+  { value: "CRICKET", label: "Cricket", icon: "" },
 ];
 
 const sortOptions = [
@@ -151,7 +151,7 @@ export default function TurfsPage() {
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-sm font-medium text-chalk mb-1.5">Price Range (৳/hr)</label>
+            <label className="block text-sm font-medium text-chalk mb-1.5">Price Range (BDT /hr)</label>
             <div className="flex gap-2">
               <Input
                 type="number"
@@ -259,7 +259,7 @@ export default function TurfsPage() {
                       </div>
                     )}
                     <span className="absolute top-2 right-2 px-2 py-1 bg-night/80 backdrop-blur-sm rounded-full text-xs font-medium text-chalk">
-                      {turf.sportType === "FOOTBALL" ? "⚽ Football" : turf.sportType === "BADMINTON" ? "🏸 Badminton" : "🏏 Cricket"}
+                      {turf.sportType === "FOOTBALL" ? " Football" : turf.sportType === "BADMINTON" ? " Badminton" : " Cricket"}
                     </span>
                     {!turf.isActive && (
                       <span className="absolute top-2 left-2 px-2 py-1 bg-coral/90 rounded-full text-xs font-medium text-night">
@@ -277,7 +277,7 @@ export default function TurfsPage() {
                       {turf.location}
                     </p>
                     <div className="mt-auto pt-4 border-t border-line flex items-center justify-between">
-                      <span className="font-heading font-bold text-xl text-lime">৳{turf.pricePerHour}/hr</span>
+                      <span className="font-heading font-bold text-xl text-lime">BDT {turf.pricePerHour}/hr</span>
                       <span className="text-muted text-sm">{turf.openHour}:00 - {turf.closeHour}:00</span>
                     </div>
                   </div>

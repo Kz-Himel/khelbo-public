@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
@@ -30,11 +30,11 @@ const statusColors: Record<string, string> = {
 };
 
 const statusIcons: Record<string, string> = {
-  PENDING: "⏳",
-  PAID: "✅",
-  APPROVED: "🏁",
-  COMPLETED: "🎉",
-  CANCELLED: "❌",
+  PENDING: "",
+  PAID: "",
+  APPROVED: "",
+  COMPLETED: "",
+  CANCELLED: "",
 };
 
 export default function OwnerBookingsPage() {
@@ -151,7 +151,7 @@ export default function OwnerBookingsPage() {
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-chalk truncate">{booking.user?.name}</p>
                         <p className="text-sm text-muted">{booking.turf?.name} | {formatDate(booking.date)} | {timeSlotFormat(booking.startHour)}</p>
-                        <p className="text-sm text-muted">Amount: ৳{booking.amount} | Phone: {booking.contactPhone || "N/A"}</p>
+                        <p className="text-sm text-muted">Amount: BDT {booking.amount} | Phone: {booking.contactPhone || "N/A"}</p>
                       </div>
                       <span className={`px-2 py-1 rounded-full text-sm font-medium ${statusColors[booking.status] || "bg-raised"}`}>
                         {statusIcons[booking.status]} {booking.status}

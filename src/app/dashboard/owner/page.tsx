@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
@@ -28,11 +28,11 @@ const statusColors: Record<string, string> = {
 };
 
 const statusIcons: Record<string, string> = {
-  PENDING: "⏳",
-  PAID: "✅",
-  APPROVED: "🏁",
-  COMPLETED: "🎉",
-  CANCELLED: "❌",
+  PENDING: "",
+  PAID: "",
+  APPROVED: "",
+  COMPLETED: "",
+  CANCELLED: "",
 };
 
 export default function OwnerDashboardPage() {
@@ -93,7 +93,7 @@ export default function OwnerDashboardPage() {
 
           <Card variant="raised" padding="lg">
             <CardContent className="flex flex-col items-center text-center gap-2">
-              <div className="font-heading font-bold text-4xl text-chalk">৳{stats.totalEarnings}</div>
+              <div className="font-heading font-bold text-4xl text-chalk">BDT {stats.totalEarnings}</div>
               <div className="text-muted">Total Earnings</div>
             </CardContent>
           </Card>
@@ -181,7 +181,7 @@ function EarningsChart({ data }: { data: { labels: string[]; data: number[] } })
                     style={{ height: `${Math.max(height, 4)}px` }}
                   />
                   <div className="absolute opacity-0 group-hover:opacity-100 bg-night text-chalk text-xs px-2 py-1 rounded -top-8 whitespace-nowrap">
-                    ৳{value}
+                    BDT {value}
                   </div>
                 </div>
                 <div className="text-xs text-muted mt-1 truncate w-full text-center">

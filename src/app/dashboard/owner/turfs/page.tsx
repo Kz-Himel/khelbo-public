@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -112,7 +112,7 @@ export default function OwnerTurfsPage() {
                     </div>
                   )}
                   <span className="absolute top-2 right-2 px-2 py-1 bg-night/80 backdrop-blur-sm rounded-full text-xs font-medium text-chalk">
-                    {turf.sportType === "FOOTBALL" ? "⚽ Football" : turf.sportType === "BADMINTON" ? "🏸 Badminton" : "🏏 Cricket"}
+                    {turf.sportType === "FOOTBALL" ? " Football" : turf.sportType === "BADMINTON" ? " Badminton" : " Cricket"}
                   </span>
                   {!turf.isActive && (
                     <span className="absolute top-2 left-2 px-2 py-1 bg-coral/90 rounded-full text-xs font-medium text-night">
@@ -130,7 +130,7 @@ export default function OwnerTurfsPage() {
                     {turf.location}
                   </p>
                   <div className="mb-4 flex items-center justify-between">
-                    <span className="font-heading font-bold text-xl text-lime">৳{turf.pricePerHour}/hr</span>
+                    <span className="font-heading font-bold text-xl text-lime">BDT {turf.pricePerHour}/hr</span>
                     <span className="text-muted text-sm">{timeSlotFormat(turf.openHour)} - {timeSlotFormat(turf.closeHour)}</span>
                   </div>
                   <div className="flex gap-2 mt-auto">

@@ -2,9 +2,9 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "@/lib/api";
-import type { Booking, Payment, Turf, PaginatedResponse } from "@/types/api";
+import type { Booking, PaginatedResponse } from "@/types/api";
 
-interface PlayerDashboardStats {
+export interface PlayerDashboardStats {
   upcomingBookings: number;
   completedBookings: number;
   totalSpent: number;
@@ -12,7 +12,7 @@ interface PlayerDashboardStats {
   recentBookings: Booking[];
 }
 
-interface OwnerDashboardStats {
+export interface OwnerDashboardStats {
   activeTurfs: number;
   pendingBookings: number;
   thisMonthBookings: number;
@@ -20,12 +20,12 @@ interface OwnerDashboardStats {
   recentBookings: Booking[];
 }
 
-interface EarningsChartData {
+export interface EarningsChartData {
   labels: string[];
   data: number[];
 }
 
-interface AdminDashboardStats {
+export interface AdminDashboardStats {
   totalUsers: number;
   activeTurfs: number;
   totalBookings: number;
@@ -33,13 +33,38 @@ interface AdminDashboardStats {
   recentBookings: Booking[];
 }
 
+export interface AdminUserRow {
+  id: string;
+  name: string;
+  email: string;
+  role: "PLAYER" | "OWNER" | "ADMIN";
+  isBlocked: boolean;
+  createdAt: string;
+  _count: { bookings: number; ownedTurfs: number };
+}
+
+export interface AdminPaymentRow {
+  id: string;
+  bookingId: string | null;
+  userId: string;
+  amount: number;
+  stripeSessionId: string;
+  status: "PENDING" | "SUCCEEDED" | "FAILED" | "REFUNDED";
+  createdAt: string;
+  updatedAt: string;
+  user?: { id: string; name: string; email: string };
+  booking?: {
+    id: string;
+    date: string;
+    startHour: number;
+    turf?: { name: string };
+  } | null;
+}
+
 export function usePlayerDashboard() {
   return useQuery<PlayerDashboardStats>({
     queryKey: ["player-dashboard"],
-    queryFn: async () => {
-      const data = await apiGet<PlayerDashboardStats>("/api/dashboard/player");
-      return data;
-    },
+    queryFn: () => apiGet<PlayerDashboardStats>("/api/dashboard/player"),
     staleTime: 30000,
   });
 }
@@ -47,10 +72,7 @@ export function usePlayerDashboard() {
 export function useOwnerDashboard() {
   return useQuery<OwnerDashboardStats>({
     queryKey: ["owner-dashboard"],
-    queryFn: async () => {
-      const data = await apiGet<OwnerDashboardStats>("/api/dashboard/owner");
-      return data;
-    },
+    queryFn: () => apiGet<OwnerDashboardStats>("/api/dashboard/owner"),
     staleTime: 30000,
   });
 }
@@ -58,10 +80,7 @@ export function useOwnerDashboard() {
 export function useOwnerEarningsChart() {
   return useQuery<EarningsChartData>({
     queryKey: ["owner-earnings-chart"],
-    queryFn: async () => {
-      const data = await apiGet<EarningsChartData>("/api/dashboard/owner/earnings-chart");
-      return data;
-    },
+    queryFn: () => apiGet<EarningsChartData>("/api/dashboard/owner/earnings-chart"),
     staleTime: 30000,
   });
 }
@@ -69,10 +88,7 @@ export function useOwnerEarningsChart() {
 export function useAdminDashboard() {
   return useQuery<AdminDashboardStats>({
     queryKey: ["admin-dashboard"],
-    queryFn: async () => {
-      const data = await apiGet<AdminDashboardStats>("/api/dashboard/admin");
-      return data;
-    },
+    queryFn: () => apiGet<AdminDashboardStats>("/api/dashboard/admin"),
     staleTime: 30000,
   });
 }
@@ -95,12 +111,9 @@ export function useAdminUsers(params: {
   queryString.set("sortBy", params.sortBy);
   queryString.set("sortOrder", params.sortOrder);
 
-  return useQuery<PaginatedResponse<any>>({
+  return useQuery<PaginatedResponse<AdminUserRow>>({
     queryKey: ["admin-users", params],
-    queryFn: async () => {
-      const data = await apiGet<PaginatedResponse<any>>(`/api/dashboard/admin/users?${queryString}`);
-      return data;
-    },
+    queryFn: () => apiGet<PaginatedResponse<AdminUserRow>>(`/api/dashboard/admin/users?${queryString}`),
     staleTime: 30000,
   });
 }
@@ -121,12 +134,9 @@ export function useAdminPayments(params: {
   queryString.set("sortBy", params.sortBy);
   queryString.set("sortOrder", params.sortOrder);
 
-  return useQuery<PaginatedResponse<any>>({
+  return useQuery<PaginatedResponse<AdminPaymentRow>>({
     queryKey: ["admin-payments", params],
-    queryFn: async () => {
-      const data = await apiGet<PaginatedResponse<any>>(`/api/dashboard/admin/payments?${queryString}`);
-      return data;
-    },
+    queryFn: () => apiGet<PaginatedResponse<AdminPaymentRow>>(`/api/dashboard/admin/payments?${queryString}`),
     staleTime: 30000,
   });
 }

@@ -1,29 +1,60 @@
-"use client";
+﻿"use client";
 
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/Card";
-import { EmptyState } from "@/components/EmptyState";
+import { Button } from "@/components/Button";
+import { useAuth } from "@/lib/auth";
 
 export default function AdminSettingsPage() {
+  const { user } = useAuth();
+
   return (
     <ProtectedRoute allowedRoles={["ADMIN"]}>
       <div className="space-y-6 max-w-2xl">
         <div>
           <h1 className="font-heading font-bold text-3xl text-chalk">Settings</h1>
-          <p className="text-muted mt-1">Platform configuration</p>
+          <p className="text-muted mt-1">Platform configuration and account context</p>
         </div>
 
         <Card variant="default" padding="lg">
           <CardHeader>
-            <CardTitle>General Settings</CardTitle>
-            <CardDescription>Configure platform-wide settings</CardDescription>
+            <CardTitle>Admin Account</CardTitle>
+            <CardDescription>Current signed-in administrator</CardDescription>
           </CardHeader>
-          <CardContent>
-            <EmptyState
-              icon={<svg className="h-12 w-12 mx-auto text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>}
-              title="Settings panel"
-              description="Platform settings will be configurable here"
-            />
+          <CardContent className="space-y-3 text-sm">
+            <div className="flex items-center justify-between gap-4 border-b border-line pb-3">
+              <span className="text-muted">Name</span>
+              <span className="text-chalk font-medium">{user?.name ?? "-"}</span>
+            </div>
+            <div className="flex items-center justify-between gap-4 border-b border-line pb-3">
+              <span className="text-muted">Email</span>
+              <span className="text-chalk font-medium">{user?.email ?? "-"}</span>
+            </div>
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-muted">Role</span>
+              <span className="text-chalk font-medium">{user?.role ?? "-"}</span>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card variant="default" padding="lg">
+          <CardHeader>
+            <CardTitle>Platform Settings</CardTitle>
+            <CardDescription>Operational controls not yet backed by server configuration</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-sm text-muted">
+              Global platform settings (commission, maintenance mode, notifications) are not implemented in the current API.
+              User management and payment records are available from the admin dashboard sections.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" onClick={() => window.location.assign("/dashboard/admin/users")}>
+                Manage Users
+              </Button>
+              <Button variant="outline" onClick={() => window.location.assign("/dashboard/admin/payments")}>
+                View Payments
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>

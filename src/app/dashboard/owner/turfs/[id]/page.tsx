@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -177,7 +177,7 @@ export default function EditTurfPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Input
-              label="Price per Hour (৳)"
+              label="Price per Hour (BDT )"
               type="number"
               value={formData.pricePerHour}
               onChange={(e) => setFormData({ ...formData, pricePerHour: e.target.value })}

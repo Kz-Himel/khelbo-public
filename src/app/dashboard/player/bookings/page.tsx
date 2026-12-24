@@ -1,8 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/Card";
 import { EmptyState } from "@/components/EmptyState";
@@ -10,7 +9,7 @@ import { Spinner } from "@/components/Spinner";
 import { ErrorState } from "@/components/ErrorState";
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
-import { apiGet, apiPatch, apiDelete, apiPost, ApiError } from "@/lib/api";
+import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Booking } from "@/types/api";
 
@@ -33,11 +32,11 @@ const statusColors: Record<string, string> = {
 };
 
 const statusIcons: Record<string, string> = {
-  PENDING: "⏳",
-  PAID: "✅",
-  APPROVED: "🏁",
-  COMPLETED: "🎉",
-  CANCELLED: "❌",
+  PENDING: "",
+  PAID: "",
+  APPROVED: "",
+  COMPLETED: "",
+  CANCELLED: "",
 };
 
 export default function PlayerBookingsPage() {
@@ -111,7 +110,7 @@ export default function PlayerBookingsPage() {
     setActionError(null);
     try {
       const result = await apiPost<{ url: string; sessionId: string }>("/api/payments/checkout", { bookingId: booking.id });
-      window.location.href = result.url;
+      window.location.assign(result.url);
     } catch (err) {
       setActionError(err instanceof Error ? err.message : "Failed to start payment");
     } finally {
@@ -203,7 +202,7 @@ export default function PlayerBookingsPage() {
                         <p className="text-sm text-muted">
                           {formatDate(booking.date)} | {timeSlotFormat(booking.startHour)} - {timeSlotFormat(booking.startHour + 1)}
                         </p>
-                        <p className="text-sm text-muted">Amount: ৳{booking.amount}</p>
+                        <p className="text-sm text-muted">Amount: BDT {booking.amount}</p>
                         {booking.contactPhone && (
                           <p className="text-sm text-muted">Phone: {booking.contactPhone}</p>
                         )}

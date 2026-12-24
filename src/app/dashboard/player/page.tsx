@@ -1,17 +1,13 @@
-"use client";
+﻿"use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/Card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/Card";
 import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { Spinner } from "@/components/Spinner";
 import { ErrorState } from "@/components/ErrorState";
-import { usePlayerDashboard, useAdminUsers, useAdminPayments } from "@/features/dashboard/hooks";
-import { apiPatch } from "@/lib/api";
-import { useQueryClient } from "@tanstack/react-query";
-import type { Booking } from "@/types/api";
+import { usePlayerDashboard } from "@/features/dashboard/hooks";
 
 const timeSlotFormat = (hour: number) => {
   const period = hour >= 12 ? "PM" : "AM";
@@ -32,41 +28,7 @@ const statusColors: Record<string, string> = {
 };
 
 export default function PlayerDashboardPage() {
-  const queryClient = useQueryClient();
-  const [selectedBookingId, setSelectedBookingId] = useState<string | null>(null);
-  const [contactPhone, setContactPhone] = useState("");
-  const [note, setNote] = useState("");
-  const [loading, setLoading] = useState(false);
-
   const { data: stats, isLoading, error, refetch } = usePlayerDashboard();
-
-  const handleCancelBooking = async (bookingId: string) => {
-    if (!confirm("Are you sure you want to cancel this booking?")) return;
-    setLoading(true);
-    try {
-      await apiPatch(`/api/bookings/${bookingId}/cancel`, {});
-      await queryClient.invalidateQueries({ queryKey: ["player-dashboard"] });
-      await queryClient.invalidateQueries({ queryKey: ["bookings"] });
-    } catch (err) {
-      alert("Failed to cancel booking");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDeleteBooking = async (bookingId: string) => {
-    if (!confirm("Are you sure you want to delete this cancelled booking?")) return;
-    setLoading(true);
-    try {
-      await apiPatch(`/api/bookings/${bookingId}`, { _method: "DELETE" });
-      await queryClient.invalidateQueries({ queryKey: ["player-dashboard"] });
-      await queryClient.invalidateQueries({ queryKey: ["bookings"] });
-    } catch (err) {
-      alert("Failed to delete booking");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   if (isLoading) {
     return (
@@ -87,7 +49,6 @@ export default function PlayerDashboardPage() {
   }
 
   if (!stats) return null;
-
   const recentBookings = stats.recentBookings;
 
   return (
@@ -105,21 +66,18 @@ export default function PlayerDashboardPage() {
               <div className="text-muted">Upcoming Bookings</div>
             </CardContent>
           </Card>
-
           <Card variant="raised" padding="lg">
             <CardContent className="flex flex-col items-center text-center gap-2">
               <div className="font-heading font-bold text-4xl text-teal">{stats.completedBookings}</div>
               <div className="text-muted">Completed</div>
             </CardContent>
           </Card>
-
           <Card variant="raised" padding="lg">
             <CardContent className="flex flex-col items-center text-center gap-2">
-              <div className="font-heading font-bold text-4xl text-amber">৳{stats.totalSpent}</div>
+              <div className="font-heading font-bold text-4xl text-amber">BDT {stats.totalSpent}</div>
               <div className="text-muted">Total Spent</div>
             </CardContent>
           </Card>
-
           <Card variant="raised" padding="lg">
             <CardContent className="flex flex-col items-center text-center gap-2">
               <div className="font-heading font-bold text-4xl text-coral">{stats.pendingBookings}</div>
@@ -145,7 +103,7 @@ export default function PlayerDashboardPage() {
                   icon={<svg className="h-12 w-12 mx-auto text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>}
                   title="No bookings yet"
                   description="Your booking history will appear here"
-                  action={{ label: "Browse Turfs", onClick: () => window.location.href = "/turfs" }}
+                  action={{ label: "Browse Turfs", onClick: () => { window.location.href = "/turfs"; } }}
                 />
               ) : (
                 <div className="space-y-3">
@@ -155,7 +113,7 @@ export default function PlayerDashboardPage() {
                         <p className="font-medium text-chalk truncate">{booking.turf?.name}</p>
                         <p className="text-sm text-muted">{formatDate(booking.date)} | {timeSlotFormat(booking.startHour)}</p>
                       </div>
-                      <span className={`px-2 py-1 rounded-full text-sm font-medium ${statusColors[booking.status] || "bg-raised"}`}>
+                      <span className={`px-2 py-1 rounded-full text-sm font-medium ${statusColors[booking.status] || "bg-raised text-muted"}`}>
                         {booking.status}
                       </span>
                     </div>
