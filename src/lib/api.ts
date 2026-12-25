@@ -13,15 +13,19 @@ class ApiError extends Error {
 }
 
 async function handleResponse<T>(response: Response): Promise<T> {
-  const data = await response.json().catch(() => ({}));
-  
+  const body = await response.json().catch(() => ({}));
+
   if (!response.ok) {
-    const message = (data as { message?: string }).message || "Request failed";
-    const errors = (data as { errors?: Record<string, string[]> }).errors;
-    throw new ApiError(response.status, data, message, errors);
+    const message = (body as { message?: string }).message || "Request failed";
+    const errors = (body as { errors?: Record<string, string[]> }).errors;
+    throw new ApiError(response.status, body, message, errors);
   }
-  
-  return data as T;
+
+  if (body && typeof body === "object" && "success" in body && "data" in body) {
+    return (body as { data: T }).data;
+  }
+
+  return body as T;
 }
 
 export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
