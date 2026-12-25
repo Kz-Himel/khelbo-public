@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/Card";

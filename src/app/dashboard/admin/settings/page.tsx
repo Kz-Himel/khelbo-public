@@ -4,9 +4,11 @@ import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/Card";
 import { Button } from "@/components/Button";
 import { useAuth } from "@/lib/auth";
+import { useRouter } from "next/navigation";
 
 export default function AdminSettingsPage() {
   const { user } = useAuth();
+  const router = useRouter();
 
   return (
     <ProtectedRoute allowedRoles={["ADMIN"]}>
@@ -48,10 +50,10 @@ export default function AdminSettingsPage() {
               User management and payment records are available from the admin dashboard sections.
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" onClick={() => window.location.assign("/dashboard/admin/users")}>
+              <Button variant="outline" onClick={() => router.push("/dashboard/admin/users")}>
                 Manage Users
               </Button>
-              <Button variant="outline" onClick={() => window.location.assign("/dashboard/admin/payments")}>
+              <Button variant="outline" onClick={() => router.push("/dashboard/admin/payments")}>
                 View Payments
               </Button>
             </div>

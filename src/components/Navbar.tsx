@@ -2,22 +2,31 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAuth } from "@/lib/auth";
+import { Button } from "@/components/Button";
 
 const navLinks = [
   { href: "/turfs", label: "Turfs" },
-  { href: "/about", label: "About" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
+  const { user, loading, logout } = useAuth();
+
+  const dashboardHref =
+    user?.role === "ADMIN"
+      ? "/dashboard/admin"
+      : user?.role === "OWNER"
+        ? "/dashboard/owner"
+        : "/dashboard/player";
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-sm border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2" aria-label="Khelbo Home">
-            <svg className="h-8 w-8 text-lime" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+        <div className="flex items-center justify-between min-h-16 gap-4 py-2">
+          <Link href="/" className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal" aria-label="Khelbo home">
+            <svg className="h-8 w-8 text-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 7.5h18M6 7.5v9m12-9v9M3 16.5h18M9 7.5v9m6-9v9" />
             </svg>
             <span className="font-heading font-bold text-xl text-chalk">Khelbo</span>
           </Link>
@@ -27,7 +36,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-lime ${
+                className={`text-sm font-medium transition-colors hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal rounded-md px-1 py-1 ${
                   pathname === link.href ? "text-lime" : "text-muted"
                 }`}
               >
@@ -36,13 +45,26 @@ export function Navbar() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
-            <Link href="/login" className="hidden sm:block px-4 py-2 text-sm font-medium text-chalk hover:text-lime transition-colors">
-              Log in
-            </Link>
-            <Link href="/register" className="px-4 py-2 text-sm font-medium bg-lime text-night rounded-full hover:bg-lime/90 transition-colors">
-              Sign up
-            </Link>
+          <div className="flex items-center gap-2 sm:gap-3">
+            {!loading && user ? (
+              <>
+                <Link href={dashboardHref} className="hidden sm:inline-flex min-h-11 items-center px-3 text-sm font-medium text-chalk hover:text-lime transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal">
+                  Dashboard
+                </Link>
+                <Button variant="outline" size="sm" onClick={() => void logout()}>
+                  Log out
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link href="/login" className="hidden sm:inline-flex min-h-11 items-center px-3 text-sm font-medium text-chalk hover:text-lime transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal">
+                  Log in
+                </Link>
+                <Link href="/register" className="inline-flex min-h-11 items-center px-4 py-2 text-sm font-medium bg-lime text-night rounded-full hover:bg-lime/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-night">
+                  Sign up
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>

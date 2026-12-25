@@ -47,6 +47,9 @@
     font-family: var(--font-heading);
     font-weight: 700;
   }
+  a, button, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 @layer utilities {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Unbounded, Manrope } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
+import { AppChrome } from "@/components/AppChrome";
 
 const unbounded = Unbounded({
   variable: "--font-heading",
@@ -25,8 +26,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${unbounded.variable} ${manrope.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-night text-chalk">
-        <Providers>{children}</Providers>
+      <body className="min-h-full bg-night text-chalk">
+        <Providers>
+          <AppChrome>{children}</AppChrome>
+        </Providers>
       </body>
     </html>
   );

@@ -11,7 +11,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className = "", label, error, helperText, id, ...props }, ref) => {
     const inputId = id || label?.toLowerCase().replace(/\s+/g, "-");
-    
+
     return (
       <div className="w-full">
         {label && (
@@ -23,7 +23,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={inputId}
           className={`
-            w-full rounded-xl bg-surface border transition-colors
+            w-full min-h-11 rounded-xl bg-surface border px-4 py-2.5 text-base text-chalk transition-colors
             placeholder:text-muted
             focus:outline-none focus:ring-2 focus:ring-teal focus:border-transparent
             disabled:opacity-50 disabled:cursor-not-allowed

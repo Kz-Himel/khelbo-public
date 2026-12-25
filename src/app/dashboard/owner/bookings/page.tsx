@@ -7,7 +7,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { Spinner } from "@/components/Spinner";
 import { ErrorState } from "@/components/ErrorState";
 import { Button } from "@/components/Button";
-import { apiGet, apiPost, ApiError } from "@/lib/api";
+import { apiGet, apiPost } from "@/lib/api";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Booking } from "@/types/api";
 
@@ -250,3 +250,4 @@ export default function OwnerBookingsPage() {
     </ProtectedRoute>
   );
 }
+
