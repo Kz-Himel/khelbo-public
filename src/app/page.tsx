@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Card, CardContent } from "@/components/Card";
 import { HomeHeroSearch } from "@/components/HomeHeroSearch";
